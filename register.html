@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | FELM-E-LEARNING</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="auth.js"></script>
+</head>
+<body>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <h1>Join FELM-E-LEARNING</h1>
+      <p>Create your student account.</p>
+
+      <form id="registerForm">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" required
+               minlength="2" placeholder="Enter your full name">
+
+        <label for="email">Email Address</label>
+        <input id="email" type="email" required
+               placeholder="Enter your email">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" required
+               minlength="6" placeholder="At least 6 characters">
+
+        <button type="submit" class="auth-button">
+          Create Account
+        </button>
+      </form>
+
+      <p id="message" role="status"></p>
+
+      <p>Already registered?
+        <a href="login.html">Login here</a>
+      </p>
+
+      <a href="index.html">Back to Home</a>
+    </div>
+  </main>
+
+</body>
+</html>
