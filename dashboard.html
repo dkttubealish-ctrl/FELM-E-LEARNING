@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Student Dashboard | FELM-E-LEARNING</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./auth.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+  <header class="site-header">
+    <div class="container header-content">
+
+      <a href="./index.html" class="logo">
+        FELM-E-LEARNING
+      </a>
+
+      <a href="./index.html" class="nav-login">
+        Homepage
+      </a>
+
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+
+    <section class="dashboard-card" id="studentDashboard" hidden>
+
+      <span class="section-label">STUDENT PORTAL</span>
+
+      <h1>
+        Welcome, <span id="studentName">Student</span>!
+      </h1>
+
+      <p>
+        You are successfully logged in to FELM-E-LEARNING.
+      </p>
+
+      <div class="student-information">
+        <h2>Your Profile</h2>
+
+        <p>
+          Email:
+          <strong id="studentEmail"></strong>
+        </p>
+      </div>
+
+      <div class="dashboard-actions">
+
+        <a href="./index.html#courses" class="btn btn-primary">
+          Explore Courses
+        </a>
+
+        <button type="button" id="logoutButton" class="auth-button">
+          Logout
+        </button>
+
+      </div>
+
+    </section>
+
+    <p id="dashboardLoading">
+      Checking your student account...
+    </p>
+
+  </main>
+
+</body>
+</html>
