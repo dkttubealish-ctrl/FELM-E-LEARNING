@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login | FELM-E-LEARNING</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="auth.js"></script>
+</head>
+<body>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <h1>Student Login</h1>
+      <p>Welcome back to FELM-E-LEARNING.</p>
+
+      <form id="loginForm">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" required
+               placeholder="Enter your email">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" required
+               placeholder="Enter your password">
+
+        <button type="submit" class="auth-button">
+          Login
+        </button>
+      </form>
+
+      <p id="message" role="status"></p>
+
+      <p>Don't have an account?
+        <a href="register.html">Register here</a>
+      </p>
+
+      <a href="index.html">Back to Home</a>
+    </div>
+  </main>
+
+</body>
+</html>
