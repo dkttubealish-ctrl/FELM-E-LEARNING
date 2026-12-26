@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore free and premium courses at FELM-E-LEARNING. Learn university subjects, technology, professional skills, high school subjects and languages.">
+
+  <meta name="theme-color" content="#123b70">
+
+  <title>Explore Courses | FELM-E-LEARNING</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <style>
+    /* COURSE CATALOGUE */
+
+    .catalogue-hero {
+      padding: 65px 0;
+      text-align: center;
+      color: white;
+      background: linear-gradient(120deg, #10243e, #2563eb);
+    }
+
+    .catalogue-hero h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      margin-bottom: 12px;
+    }
+
+    .catalogue-hero p {
+      color: #e2e8f0;
+    }
+
+    .catalogue-section {
+      padding: 55px 0 80px;
+      min-height: 500px;
+    }
+
+    .catalogue-search {
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    .catalogue-search input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .catalogue-search input:focus {
+      outline: 2px solid #2563eb;
+    }
+
+    .filter-heading {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #10243e;
+    }
+
+    .category-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-button {
+      padding: 10px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 25px;
+      background: white;
+      color: #334155;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-button:hover,
+    .filter-button.active {
+      background: #123b70;
+      color: white;
+      border-color: #123b70;
+    }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .course-content .course-category {
+      color: #64748b;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .course-instructor {
+      margin-bottom: 15px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .course-content .course-action {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 10px 15px;
+      border-radius: 6px;
+      color: white;
+      background: #123b70;
+    }
+
+    .course-content .course-action:hover {
+      background: #2563eb;
+    }
+
+    .course-count {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 25px;
+    }
+
+    .empty-courses {
+      display: none;
+      text-align: center;
+      padding: 45px 15px;
+      color: #64748b;
+    }
+
+    .catalogue-notice {
+      text-align: center;
+      margin-top: 35px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 550px) {
+      .category-filters {
+        gap: 7px;
+      }
+
+      .filter-button {
+        padding: 9px 12px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <div class="container header-content">
+
+      <a href="./index.html" class="logo">
+        FELM-E-LEARNING
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navigation"
+      >
+        ☰
+      </button>
+
+      <nav id="navigation" class="navigation">
+
+        <a href="./index.html">Home</a>
+
+        <a href="./index.html#departments">Departments</a>
+
+        <a href="./courses.html">Courses</a>
+
+        <a href="./index.html#about">About</a>
+
+        <a href="./index.html#contact">Contact</a>
+
+        <a href="./register.html" class="nav-register">
+          Register
+        </a>
+
+        <a href="./login.html" class="nav-login">
+          Student Login
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- COURSE HERO -->
+    <section class="catalogue-hero">
+
+      <div class="container">
+
+        <span>YOUR LEARNING JOURNEY STARTS HERE</span>
+
+        <h1>Explore Our Courses</h1>
+
+        <p>
+          Discover knowledge, develop skills and achieve your goals.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- COURSE CATALOGUE -->
+    <section class="catalogue-section">
+
+      <div class="container">
+
+        <!-- SEARCH -->
+        <div class="catalogue-search">
+
+          <input
+            type="search"
+            id="courseSearch"
+            placeholder="Search courses by name or keyword..."
+            aria-label="Search courses"
+          >
+
+        </div>
+
+
+        <!-- CATEGORY FILTERS -->
+        <h3 class="filter-heading">
+          Browse Learning Categories
+        </h3>
+
+        <div class="category-filters">
+
+          <button class="filter-button active"
+            data-category="All">
+            All Courses
+          </button>
+
+          <button class="filter-button"
+            data-category="University">
+            University
+          </button>
+
+          <button class="filter-button"
+            data-category="High School">
+            High School
+          </button>
+
+          <button class="filter-button"
+            data-category="Technology">
+            Technology
+          </button>
+
+          <button class="filter-button"
+            data-category="Professional Skills">
+            Professional Skills
+          </button>
+
+          <button class="filter-button"
+            data-category="Languages">
+            Languages
+          </button>
+
+        </div>
+
+
+        <!-- COURSE COUNT -->
+        <p class="course-count" id="courseCount">
+          Showing courses
+        </p>
+
+
+        <!-- COURSES -->
+        <div class="course-grid" id="courseGrid">
+
+
+          <!-- COURSE 1 -->
+          <article class="course-card"
+            data-category="Technology"
+            data-search="introduction programming coding computer technology">
+
+            <div class="course-image">💻</div>
+
+            <div class="course-content">
+
+              <span class="course-tag free-tag">
+                FREE
+              </span>
+
+              <p class="course-category">
+                TECHNOLOGY
+              </p>
+
+              <h3>Introduction to Programming</h3>
+
+              <p>
+                Learn programming fundamentals, logical thinking
+                and problem-solving techniques.
+              </p>
+
+              <div class="course-meta">
+                <span>Beginner</span>
+                <span>•</span>
+                <span>Programming</span>
+              </div>
+
+              <p class="course-instructor">
+                Instructor: To be announced
+              </p>
+
+              <a href="./login.html" class="course-action">
+                Login to Enroll
+              </a>
+
+            </div>
+
+          </article>
+
+
+          <!-- COURSE 2 -->
+          <article class="course-card"
+            data-category="Technology"
+            data-search="web development html css javascript website">
+
+            <div class="course-image">🌐</div>
+
+            <div class="course-content">
+
+              <span class="course-tag premium-tag">
+                PAID
+              </span>
+
+              <p class="course-category">
+                TECHNOLOGY
+              </p>
+
+              <h3>Web Development</h3>
+
+              <p>
+                Learn HTML, CSS and JavaScript to build
+                modern websites.
+              </p>
+
+              <div class="course-meta">
+                <span>Beginner</span>
+                <span>•</span>
+                <span>Web Design</span>
+              </div>
+
+              <p class="course-instructor">
+                Instructor: To be announced
+              </p>
+
+              <a href="./login.html" class="course-action">
+                Login to Enroll
+              </a>
+
+            </div>
+
+          </article>
+
+
+          <!-- COURSE 3 -->
+          <article class="course-card"
+            data-category="Languages"
+            data-search="english language grammar communication speaking">
+
+            <div class="course-image">🗣️</div>
+
+            <div class="course-content">
+
+              <span class="course-tag free-tag">
+                FREE
+              </span>
+
+              <p class="course-category">
+                LANGUAGES
+              </p>
+
+              <h3>English Fundamentals</h3>
+
+              <p>
+                Develop your English vocabulary, grammar,
+                speaking and communication skills.
+              </p>
+
+              <div class="course-meta">
+                <span>Beginner</span>
+                <span>•</span>
+                <span>English</span>
+              </div>
+
+              <p class="course-instructor">
+                Instructor: To be announced
+              </p>
+
+              <a href="./login.html" class="course-action">
+                Login to Enroll
+              </a>
+
+            </div>
+
+          </article>
+
+
+          <!-- COURSE 4 -->
+          <article class="course-card"
+            data-category="University"
+            data-search="mathematics university algebra calculus academic">
+
+            <div class="course-image">🎓</div>
+
+            <div class="course-content">
+
+              <span class="course-tag free-tag">
+                FREE
+              </span>
+
+              <p class="course-category">
+                UNIVERSITY
+              </p>
+
+              <h3>University Mathematics</h3>
+
+              <p>
+                Study mathematical concepts and problem-solving
+                techniques for university students.
+              </p>
+
+              <div class="course-meta">
+                <span>Intermediate</span>
+                <span>•</span>
+                <span>Mathematics</span>
+              </div>
+
+              <p class="course-instructor">
+                Instructor: To be announced
+              </p>
+
+              <a href="./login.html" class="course-action">
+                Login to Enroll
+              </a>
+
+            </div>
+
+          </article>
+
+
+          <!-- COURSE 5 -->
+          <article class="course-card"
+            data-category="High School"
+            data-search="physics science high school mechanics">
+
+            <div class="course-image">🔬</div>
+
+            <div class="course-content">
+
+              <span class="course-tag free-tag">
+                FREE
+              </span>
+
+              <p class="course-category">
+                HIGH SCHOOL
+              </p>
+
+              <h3>Introduction to Physics</h3>
+
+              <p>
+                Understand fundamental physics concepts
+                and scientific principles.
+              </p>
+
+              <div class="course-meta">
+                <span>Beginner</span>
+                <span>•</span>
+                <span>Science</span>
+              </div>
+
+              <p class="course-instructor">
+                Instructor: To be announced
+              </p>
+
+              <a href="./login.html" class="course-action">
+                Login to Enroll
+              </a>
+
+            </div>
+
+          </article>
+
+
+          <!-- COURSE 6 -->
+          <article class="course-card"
+            data-category="Professional Skills"
+            data-search="professional communication career workplace skills">
+
+            <div class="course-image">💼</div>
+
+            <div class="course-content">
+
+              <span class="course-tag premium-tag">
+                PAID
+              </span>
+
+              <p class="course-category">
+                PROFESSIONAL SKILLS
+              </p>
+
+              <h3>Professional Communication</h3>
+
+              <p>
+                Improve workplace communication, teamwork
+                and professional presentation skills.
+              </p>
+
+              <div class="course-meta">
+                <span>Beginner</span>
+                <span>•</span>
+                <span>Career Skills</span>
+              </div>
+
+              <p class="course-instructor">
+                Instructor: To be announced
+              </p>
+
+              <a href="./login.html" class="course-action">
+                Login to Enroll
+              </a>
+
+            </div>
+
+          </article>
+
+        </div>
+
+
+        <!-- NO RESULTS -->
+        <div class="empty-courses" id="emptyCourses">
+
+          <h3>No courses found</h3>
+
+          <p>
+            Try another search term or select a different category.
+          </p>
+
+        </div>
+
+
+        <p class="catalogue-notice">
+          These are demonstration course listings.
+          Official courses, instructors, prices and enrollment
+          will be managed through the administrator system
+          and Firebase database.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <h3>FELM-E-LEARNING</h3>
+
+      <p>Learn. Develop. Achieve.</p>
+
+      <p>
+        &copy; <span id="currentYear"></span>
+        FELM-E-LEARNING. All rights reserved.
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- COURSE FILTER AND SEARCH -->
+  <script>
+
+    const searchInput =
+      document.getElementById("courseSearch");
+
+    const filterButtons =
+      document.querySelectorAll(".filter-button");
+
+    const courseCards =
+      document.querySelectorAll(".course-card");
+
+    const courseCount =
+      document.getElementById("courseCount");
+
+    const emptyCourses =
+      document.getElementById("emptyCourses");
+
+    let selectedCategory = "All";
+
+
+    function filterCourses() {
+
+      const searchText =
+        searchInput.value.toLowerCase().trim();
+
+      let visibleCount = 0;
+
+      courseCards.forEach((card) => {
+
+        const category = card.dataset.category;
+
+        const searchableText =
+          (
+            card.dataset.search + " " +
+            card.textContent
+          ).toLowerCase();
+
+        const matchesCategory =
+          selectedCategory === "All" ||
+          category === selectedCategory;
+
+        const matchesSearch =
+          searchableText.includes(searchText);
+
+        const visible =
+          matchesCategory && matchesSearch;
+
+        card.hidden = !visible;
+
+        if (visible) {
+          visibleCount++;
+        }
+
+      });
+
+      courseCount.textContent =
+        "Showing " + visibleCount + " courses";
+
+      emptyCourses.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+    }
+
+
+    // SEARCH COURSES
+    searchInput.addEventListener(
+      "input",
+      filterCourses
+    );
+
+
+    // FILTER BY CATEGORY
+    filterButtons.forEach((button) => {
+
+      button.addEventListener("click", () => {
+
+        selectedCategory =
+          button.dataset.category;
+
+        filterButtons.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        filterCourses();
+
+      });
+
+    });
+
+
+    // READ CATEGORY FROM HOMEPAGE LINK
+    const urlParameters =
+      new URLSearchParams(window.location.search);
+
+    const requestedCategory =
+      urlParameters.get("category");
+
+    if (requestedCategory) {
+
+      const matchingButton =
+        Array.from(filterButtons).find((button) =>
+          button.dataset.category === requestedCategory
+        );
+
+      if (matchingButton) {
+        matchingButton.click();
+      }
+
+    }
+
+
+    // DISPLAY COURSE COUNT ON INITIAL LOAD
+    filterCourses();
+
+
+    // CURRENT YEAR
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
