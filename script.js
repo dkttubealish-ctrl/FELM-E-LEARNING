@@ -46,6 +46,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
+(async function testSupabaseConnection() {
+    try {
+        const { data, error } =
+            await window.supabaseClient.auth.getSession();
+
+        if (error) {
+            alert("Supabase connection failed: " + error.message);
+        } else {
+            alert("SUCCESS! FELM-E-LEARNING is connected to Supabase.");
+        }
+    } catch (error) {
+        alert("Connection error: " + error.message);
+    }
+})();
   }
 
 });
