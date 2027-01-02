@@ -2,9 +2,8 @@
 const SUPABASE_URL =
   "https://qsaknhavljpszhdwvzxj.supabase.co";
 
-// Replace this placeholder with your actual Supabase PUBLISHABLE key.
 const SUPABASE_KEY =
-  "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+  "sb_publishable_23wVQscoWT2ozefo3_DAew_lghH4ZCp";
 
 const { createClient } = supabase;
 
@@ -15,5 +14,6 @@ const supabaseClient = createClient(
 
 window.supabaseClient = supabaseClient;
 
-console.log("FELM-E-LEARNING Supabase client initialized!");
+console.log("FELM Supabase client initialized!");
+
 
